@@ -6,7 +6,7 @@ github.com/isangeles/fire v0.0.0-20261022171739-d4aeb5319ace h1:diX/SX2yhvq0Niuz
 github.com/isangeles/fire v0.0.0-20261022171739-d4aeb5319ace/go.mod h1:dAwOzt2I5mL1LcLOKHqjYdhh5d4akHQCnTX1Oz7pCMY=
 github.com/isangeles/flame v0.0.0-20261020175924-c3ea727a8b07 h1:6sKq/dKoISHR+rYGyB9K5TDj/g5+fJ5GDFqFDvYwEWQ=
 github.com/isangeles/flame v0.0.0-20261020175924-c3ea727a8b07/go.mod h1:aG44nWq28176xGgmYMIjRPrbQIdLoE06CtGb0DaQmL4=
-github.com/isangeles/ignite v0.0.0-20261012192105-278b7a5fa786 h1:9/hcJXb/SWpQIIaWMf0q+47ZOT67CSllrjvEWIiNFOE=
-github.com/isangeles/ignite v0.0.0-20261012192105-278b7a5fa786/go.mod h1:CDgczE1y8OPo+coiQRhAKVvNp823qXgAygdWP6OdJcw=
+github.com/isangeles/ignite v0.0.0-20261216183250-d2057ab18814 h1:97k6uAtHqbh1zPe2Om7LXPjLV3PJ0iZoMeMyBoE55eE=
+github.com/isangeles/ignite v0.0.0-20261216183250-d2057ab18814/go.mod h1:eLUiVHvnvb72iwrhmeqV6ibZGaFDC+vDLS17Uslx52c=
 github.com/isangeles/tmx v0.0.0-20230925150339-5410bc1b891b h1:TfKHKtfJnlSIe2OZ8QaPLBskYJ5LE7Sf/dVDhDEFZxs=
 github.com/isangeles/tmx v0.0.0-20230925150339-5410bc1b891b/go.mod h1:HQTF1Ct50epzMRfRAG8Pg6Fzy84J/w8ZFvR4id62X2g=

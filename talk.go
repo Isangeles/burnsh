@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"math"
 	"os"
@@ -42,15 +43,15 @@ var TalkRange float64 = 50
 func talkDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if activeGame.ActivePlayer() == nil {
 		msg := lang.Text("no_pc_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if len(activeGame.ActivePlayer().Targets()) < 1 {
 		msg := lang.Text("no_tar_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	// Range check.
 	tar := activeGame.ActivePlayer().Targets()[0]
@@ -58,7 +59,7 @@ func talkDialog() error {
 	pcX, pcY := activeGame.ActivePlayer().Position()
 	if math.Hypot(tarX-pcX, tarY-pcY) > TalkRange {
 		msg := lang.Text("out_of_range_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	tarChar, ok := tar.(*character.Character)
 	if !ok {
@@ -75,7 +76,7 @@ func talkDialog() error {
 		fmt.Printf("%s:\n", lang.Text("talk_dialog"))
 		// Dialog stage.
 		if d.Stage() == nil {
-			return fmt.Errorf(lang.Text("talk_no_stage_err"))
+			return errors.New(lang.Text("talk_no_stage_err"))
 		}
 		// Dialog stage text.
 		fmt.Printf("[%s]: %s\n", lang.Text(d.Owner().ID()),

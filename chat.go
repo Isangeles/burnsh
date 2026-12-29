@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"sort"
@@ -54,7 +55,7 @@ var chatOpen bool
 func chatDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	chatOpen = true
 	go updateChat()

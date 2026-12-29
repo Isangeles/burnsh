@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -48,7 +49,7 @@ func newGameDialog() error {
 		return fmt.Errorf("no module loaded")
 	}
 	if len(playableChars) < 1 {
-		return fmt.Errorf(lang.Text("cli_newgame_no_chars_err"))
+		return errors.New(lang.Text("cli_newgame_no_chars_err"))
 	}
 	var playerData flameres.CharacterData
 	scan := bufio.NewScanner(os.Stdin)

@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -37,11 +38,11 @@ import (
 func equipDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if activeGame.ActivePlayer() == nil {
 		msg := lang.Text("no_pc_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	// List items.
 	fmt.Printf("%s:\n", lang.Text("equip_items"))

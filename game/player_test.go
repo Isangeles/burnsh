@@ -29,6 +29,8 @@ import (
 	"github.com/isangeles/flame"
 	"github.com/isangeles/flame/character"
 	"github.com/isangeles/flame/data/res"
+	"github.com/isangeles/flame/data/res/lang"
+	"github.com/isangeles/flame/item"
 )
 
 // TestCharSetPosition tests setting position for the game character.
@@ -50,5 +52,23 @@ func TestCharSetPosition(t *testing.T) {
 	if x != 10 || y != 10 {
 		t.Errorf("Character destination point invalid: %fx%f != 10x10",
 			x, y)
+	}
+}
+
+func TestEquipPreservesTranslatedError(t *testing.T) {
+	previous := res.TranslationBases
+	res.TranslationBases = []*res.TranslationBaseData{{ID: lang.ID}}
+	t.Cleanup(func() { res.TranslationBases = previous })
+
+	const message = "No valid slot (100%)"
+	lang.AddTranslation(res.TranslationData{
+		ID:    "equip_no_valid_slot_error",
+		Texts: []string{message},
+	})
+
+	player := NewPlayer(character.New(res.CharacterData{ID: "char", Level: 1}), nil)
+	armor := item.NewArmor(res.ArmorData{ID: "armor"})
+	if err := player.Equip(armor); err == nil || err.Error() != message {
+		t.Errorf("Equip() error = %v, want %q", err, message)
 	}
 }

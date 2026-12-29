@@ -24,6 +24,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/isangeles/flame/data/res/lang"
@@ -33,11 +34,11 @@ import (
 func inventoryDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if activeGame.ActivePlayer() == nil {
 		msg := lang.Text("no_pc_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	// List items.
 	fmt.Printf("%s:\n", lang.Text("inventory_items"))

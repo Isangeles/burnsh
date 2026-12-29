@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -40,11 +41,11 @@ import (
 func craftingDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if activeGame.ActivePlayer() == nil {
 		msg := lang.Text("no_pc_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	for {
 		// Select recipe.
@@ -111,7 +112,7 @@ func recipeDialog(c *character.Character) (*craft.Recipe, error) {
 	recipes := c.Crafting().Recipes()
 	if len(recipes) < 1 {
 		msg := lang.Text("crafting_no_recipes_err")
-		return nil, fmt.Errorf(msg)
+		return nil, errors.New(msg)
 	}
 	var recipe *craft.Recipe
 	for recipe == nil {

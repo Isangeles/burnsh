@@ -24,7 +24,7 @@
 package game
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/isangeles/flame/data/res/lang"
 	"github.com/isangeles/flame/character"
@@ -150,7 +150,7 @@ func (p *Player) Use(ob useaction.Usable) {
 // compatible slots in active PC equipment.
 func (p *Player) Equip(it item.Equiper) error {
 	if !p.MeetReqs(it.EquipReqs()...) {
-		return fmt.Errorf(lang.Text("reqs_not_meet"))
+		return errors.New(lang.Text("reqs_not_meet"))
 	}
 	slots := make([]*character.EquipmentSlot, 0)
 	for _, itSlot := range it.Slots() {
@@ -168,11 +168,11 @@ func (p *Player) Equip(it item.Equiper) error {
 		}
 		if !equiped {
 			p.Equipment().Unequip(it)
-			return fmt.Errorf(lang.Text("equip_no_free_slot_error"))
+			return errors.New(lang.Text("equip_no_free_slot_error"))
 		}
 	}
 	if !p.Equipment().Equiped(it) {
-		return fmt.Errorf(lang.Text("equip_no_valid_slot_error"))
+		return errors.New(lang.Text("equip_no_valid_slot_error"))
 	}
 	if p.game.Server() == nil {
 		return nil

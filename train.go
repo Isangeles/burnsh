@@ -25,6 +25,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -40,21 +41,21 @@ import (
 func trainDialog() error {
 	if activeGame == nil {
 		msg := lang.Text("no_game_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	if activeGame.ActivePlayer() == nil {
 		msg := lang.Text("no_pc_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	tar := activeGame.ActivePlayer().Targets()[0]
 	if tar == nil {
 		msg := lang.Text("no_tar_err")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	tarChar, ok := tar.(*character.Character)
 	if !ok {
 		msg := lang.Text("tar_invalid")
-		return fmt.Errorf(msg)
+		return errors.New(msg)
 	}
 	t := selectTraining(tarChar.Trainings())
 	if t == nil {
